@@ -23,16 +23,20 @@ grading: [GRADING.md](GRADING.md); files in `results/v0.1.0/`.
 The rule, gates and outcome classes were fixed before any post-2021 data were downloaded
 ([PREREGISTRATION.md](PREREGISTRATION.md)).
 
-## Open test (frozen 2026-11-27): does the clock wobble as the orbit precesses?
+## Result (precession test, graded 2026-11-29): NO_WOBBLE, not yet sensitive
 
 Linial & Quataert (2024, arXiv:2309.15849) explain the decay by drag as the star crosses the
 black hole's gas disc, and expect that drag to be modulated as the orbit precesses, leaving an
-oscillation in the flare times (period T_prec/2, about 16 orbits in their example). They asked for
-exactly this analysis of the timing data. `precession.py` searches the 29 flare times for that
-wobble (global false-alarm probability from simulations) and, if there is none, sets 95% limits on
-its amplitude and on the fractional modulation of dP/dt as a function of period. Rules, outcomes and
-an honest note on blinding: [AMENDMENT-2026-11-27-precession.md](AMENDMENT-2026-11-27-precession.md).
-Results will appear in `results/precession-v0.1.0/`.
+oscillation in the flare times. They asked for exactly this analysis of the timing data. Our frozen
+search of the 29 flare times finds **no periodic wobble** (best period 7.1 orbits, global
+false-alarm probability 0.35). Any wobble with a period of 6-20 orbits is smaller than about 2-4
+days (95%). That is not yet tight enough to test the theory at its natural size: a 100% modulation
+of dP/dt would give only 0.9-2.2 days at 13-20 orbits, and the limits are 1.7-2.2 times larger
+(5-12 times for 10 orbits or fewer). The 3.7-day flare-to-flare jitter is the limit.
+Full grading and one stated deviation (a cross-check done after the run):
+[GRADING-precession.md](GRADING-precession.md); rules frozen before the run:
+[AMENDMENT-2026-11-27-precession.md](AMENDMENT-2026-11-27-precession.md); job output unchanged in
+`results/precession-v0.1.0/`.
 
 ## Layout
 
@@ -44,7 +48,7 @@ Results will appear in `results/precession-v0.1.0/`.
 - `job.py`: runs everything; writes `results.json`, `peaks_g.csv` and binned light curves
 - `test_ko.py`: unit tests (`python -m unittest -v test_ko`)
 - `precession.py`, `test_precession.py`, `timings_29.csv`: the precession-wobble search
-  (standard library only)
+  (standard library only); `test_precession_grade.py` re-checks the graded numbers
 - `notes/`: prior-art checks
 
 ## Run
@@ -53,7 +57,7 @@ Results will appear in `results/precession-v0.1.0/`.
 pip install -r requirements.txt
 python -m unittest -v test_ko
 python job.py --data-dir data --out-dir out
-python -m unittest -v test_precession
+python -m unittest -v test_precession test_precession_grade
 python precession.py --data timings_29.csv --results-json results/v0.1.0/results.json --out-dir out
 ```
 
